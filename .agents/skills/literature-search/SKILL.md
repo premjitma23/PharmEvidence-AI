@@ -22,32 +22,43 @@ Develop and, where verified tools are available, execute a systematic, reproduci
 
 ## Step-by-step Instructions
 
-1. **Verify Live Tool Availability (Mandatory Pre-Check)**
+1. **Verify Live Tool Availability & Access Rights (Mandatory Pre-Check)**
    - Inspect available tools in the current runtime and consult [`tools/README.md`](../../../tools/README.md).
-   - Recognize that the PubMed, ClinicalTrials.gov, PubChem, and Web Search specifications in `tools/README.md` are **proposed only** unless live, working equivalents are explicitly present and verified in your active toolset.
-   - **Never claim** an API or database was searched if no working tool executed the query.
-2. **Plan the Hierarchical Search Path**
-   - Follow [`references/source-guidelines.md`](../../../references/source-guidelines.md):
-     - **Step A — Tertiary Sources:** Identify the appropriate official regulatory label (FDA DailyMed / EMA SmPC), clinical practice guidelines, and standard compendia (e.g., LactMed, AHFS, Lexicomp/Micromedex/BNF noting subscription requirements if applicable).
+   - Recognize that the existing tools (`pubmed-search`, `clinicaltrials-search`, `pubchem-search`, `web-search`) and the newly designed tertiary tools (`uptodate-search`, `lexidrug-search`, `mims-search`) in `tools/README.md` are **Planned / Not Connected** unless live, authorized, working equivalents are explicitly verified in your active toolset.
+   - **Authorized Access Rule:** Do **not** claim direct access to UpToDate, Lexidrug, MIMS, PubMed, ClinicalTrials.gov, or PubChem if no verified connected tool executed the query, and never attempt to bypass subscription paywalls or licensing restrictions.
+2. **Select Appropriate Information Sources (Selective Routing)**
+   - Following [`references/source-guidelines.md`](../../../references/source-guidelines.md), select only the sources appropriate to the specific question—do **not** search every database indiscriminately in every case:
+     - **Step A — Tertiary Sources:**
+       - **Official Regulatory Labels & Clinical Practice Guidelines:** FDA DailyMed, EMA SmPC, and recognized society guidelines for approved dosing, boxed warnings, and standard-of-care recommendations.
+       - **UpToDate** *(requires authorized access or user-provided excerpt)*: Use for disease/clinical management synthesis, therapeutic comparisons, and graded clinical guidance.
+       - **Lexidrug (UpToDate Lexidrug)** *(requires authorized access or user-provided excerpt)*: Use for detailed drug monographs, renal/hepatic dose adjustments, pediatric/geriatric dosing, IV compatibility, and drug-drug interactions.
+       - **MIMS** *(requires authorized access or user-provided excerpt)*: Use for regional/APAC and Thailand product availability, registered dosage forms/strengths, and local prescribing summaries.
+       - Other specialty references (e.g., LactMed) when applicable.
      - **Step B — Secondary Sources:** Map concepts to PubMed/MEDLINE (MeSH terms + free-text `[Title/Abstract]`), Cochrane Library, ClinicalTrials.gov, and PubChem (for chemical/salt/physicochemical queries only).
      - **Step C — Primary Literature:** Define study-design filters aligned with the question (e.g., RCTs for efficacy, cohort/case-control/pharmacovigilance for rare ADRs, PK studies for organ impairment or DDIs).
 3. **Construct Transparent Search Queries**
-   - Build explicit Boolean queries (`AND`, `OR`, parentheses, truncation where appropriate) pairing controlled vocabulary (e.g., MeSH headings clearly labeled as *proposed MeSH terms to verify* if PubMed is not connected) and keywords/synonyms (generic name, salt forms, drug class).
+   - Build explicit search terms or Boolean queries (`AND`, `OR`, parentheses, truncation where appropriate) pairing controlled vocabulary (e.g., MeSH headings clearly labeled as *proposed MeSH terms to verify* if PubMed is not connected) and keywords/synonyms (generic name, salt forms, drug class, topic/monograph keywords).
    - Specify inclusion/exclusion criteria (population, date window, language, publication types).
-4. **Execute or Delegate Retrieval Honestly**
-   - **If verified search tools ARE connected in runtime:** Execute the searches, log exact queries, dates, and result counts, and capture only directly observed records (PMIDs, NCT IDs, URLs, abstracts/labels).
-   - **If live search tools are NOT connected (current default in this repo):**
-     - State clearly: *"Live external search tools (PubMed, ClinicalTrials.gov, PubChem, Web Search) are not connected in this environment."*
-     - Provide the ready-to-run search strings and target sources for the user.
-     - Analyze any source text, abstracts, or full-text documents the user pastes or places in the workspace.
-5. **Document Search Audit Trail & Gaps**
-   - Record what was searched or reviewed, what sources remain inaccessible (e.g., paywalled compendia or missing full texts), and distinguish **verified retrieved records** from **unsearched/unavailable sources**.
+4. **Retrieve Available Evidence Honestly (Connected Tools or Authorized User-Provided Sources)**
+   - **If verified, authorized tools ARE connected in runtime:** Execute the targeted searches, log exact queries, access dates, topic/monograph revision dates, and result counts, and capture only directly observed records (PMIDs, NCT IDs, URLs, abstracts/labels/authorized tertiary excerpts).
+   - **If live direct access is NOT available (current default for `Planned / Not Connected` tools):**
+     - State clearly which tools/databases are not connected (e.g., *"Direct access/API tools for UpToDate, Lexidrug, MIMS, PubMed, ClinicalTrials.gov, and PubChem are not connected in this environment"*).
+     - Provide ready-to-run search strategies/terms for the user to execute in their licensed or public databases.
+     - **Accept Authorized User-Provided Data:** Invite the user to paste or provide authorized excerpts/monographs from **UpToDate**, **Lexidrug**, **MIMS**, regulatory labels, or PubMed abstracts/full texts, and analyze only what is explicitly provided—recording the exact source name and any stated update/revision date.
+5. **Document Search Audit Trail & Access Gaps**
+   - Record which sources were selected and why, what was actually retrieved or user-supplied, what remains inaccessible due to lack of subscription/tool connection, and distinguish **verified retrieved/user-provided records** from **unsearched/unavailable sources**.
 
 ## Required Resources
 
-- [`AGENTS.md`](../../../AGENTS.md) — Rules on tool honesty, zero fabrication, and verified vs. unavailable distinction.
-- [`references/source-guidelines.md`](../../../references/source-guidelines.md) — Source hierarchy and database selection rules.
-- [`tools/README.md`](../../../tools/README.md) — Current status (proposed/not connected) and intended interfaces of search tools.
+- **Core Governance & Tool Specs:**
+  - [`AGENTS.md`](../../../AGENTS.md) — Rules on tool honesty, authorized tertiary access, zero fabrication, and verified vs. unavailable distinction.
+  - [`references/source-guidelines.md`](../../../references/source-guidelines.md) — Source hierarchy and database selection rules.
+  - [`tools/README.md`](../../../tools/README.md) — Current status (`Planned / Not Connected`) and specifications for `pubmed-search`, `clinicaltrials-search`, `pubchem-search`, `web-search`, `uptodate-search`, `lexidrug-search`, and `mims-search`.
+- **Tertiary Sources (Subscription / Authorized Access or User-Provided Excerpts):**
+  - **UpToDate** — Point-of-care clinical topic synthesis and treatment recommendations.
+  - **Lexidrug** — Comprehensive drug monographs, dosing, renal/hepatic adjustments, DDIs, and IV compatibility.
+  - **MIMS** — Regional/local drug monographs, registered formulations/strengths, and prescribing information.
+  - Official Regulatory Labels & Guidelines (e.g., FDA DailyMed, EMA SmPC, IDSA/WHO/specialty guidelines) and specialty references (e.g., LactMed).
 
 ## Expected Output
 

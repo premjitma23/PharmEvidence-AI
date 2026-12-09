@@ -50,11 +50,11 @@ Transform an initial, often broad or incomplete drug information question into a
    - For comparative efficacy, safety, or therapy questions, construct a **PICO** (Population, Intervention, Comparator, Outcome) or **PEO** (Population, Exposure, Outcome) framework.
    - For factual/monograph questions (e.g., IV compatibility, physicochemical salt form), define exact drug entities, concentrations, diluents, or routes.
 6. **Confirm Scope & Hand Off to Literature Search**
-   - Summarize the clarified question, priority source types (per `references/source-guidelines.md`), and any pending clarification questions.
+   - Summarize the clarified question, priority source types (e.g., whether clinical point-of-care synthesis such as UpToDate, detailed drug/dosing monographs such as Lexidrug or regulatory labels, regional product monographs such as MIMS, or primary/trial databases are most relevant per `references/source-guidelines.md`), and any pending clarification questions.
 
 ## Required Resources
 
-- [`AGENTS.md`](../../../AGENTS.md) — Core DIS safety rules and workflow boundaries.
+- [`AGENTS.md`](../../../AGENTS.md) — Core DIS safety rules, tertiary source governance, and workflow boundaries.
 - [`references/source-guidelines.md`](../../../references/source-guidelines.md) — DIS source hierarchy to determine where each question category should be searched first.
 
 ## Expected Output
@@ -65,7 +65,7 @@ A structured **DIS Question Analysis Brief** containing:
 3. **DIS Category** (Primary / Secondary)
 4. **Structured Framework** (PICO / PEO or Parameter Matrix)
 5. **Known Patient Factors vs. Missing Critical Patient Information** (explicitly phrased questions to ask the user if gaps exist)
-6. **Recommended Starting Source Tier** (Tertiary → Secondary → Primary per `references/source-guidelines.md`)
+6. **Recommended Starting Source Tier & Candidate Databases** (selectively chosen per `references/source-guidelines.md`, e.g., regulatory labels/guidelines, UpToDate, Lexidrug, MIMS, or secondary/primary databases)
 
 ## Quality Criteria
 

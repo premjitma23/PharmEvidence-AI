@@ -32,12 +32,25 @@ PharmEvidence-AI/
 
 ## Core DIS Workflow
 
-PharmEvidence AI organizes every drug information inquiry into four sequential skills:
+PharmEvidence AI organizes drug information inquiries through the following agentic workflow, selecting only appropriate information sources for each clinical question (rather than querying every database indiscriminately):
+
+```text
+User Question
+→ question-analysis
+→ literature-search
+→ Select Appropriate Information Sources
+→ Retrieve Available Evidence Using Connected Tools or Authorized User-Provided Sources
+→ evidence-appraisal
+→ dis-report
+→ Final DIS Response
+```
+
+Four modular skills power this workflow:
 
 1. **[`question-analysis`](.agents/skills/question-analysis/SKILL.md)** — Classifies the DIS inquiry, extracts the true clinical question using the Modified Systematic Approach, screens for missing critical patient information, and builds a PICO/PEO or parameter framework.
-2. **[`literature-search`](.agents/skills/literature-search/SKILL.md)** — Designs (and executes only when live tools are connected) a hierarchical **Tertiary → Secondary → Primary** search strategy aligned with [`references/source-guidelines.md`](references/source-guidelines.md).
-3. **[`evidence-appraisal`](.agents/skills/evidence-appraisal/SKILL.md)** — Critically evaluates study design, bias, internal/external validity, statistical vs. clinical significance, and evidence gaps on directly retrieved or user-supplied materials.
-4. **[`dis-report`](.agents/skills/dis-report/SKILL.md)** — Produces a structured DIS report clearly separating **Verified Evidence** from **Unavailable / Unverified Information**, listing verified citations and non-prescribing clinical considerations.
+2. **[`literature-search`](.agents/skills/literature-search/SKILL.md)** — Selectively identifies appropriate sources across the **Tertiary → Secondary → Primary** hierarchy (including regulatory labels, guidelines, **UpToDate**, **Lexidrug**, **MIMS**, PubMed, ClinicalTrials.gov, and PubChem) aligned with [`references/source-guidelines.md`](references/source-guidelines.md), and retrieves evidence only via verified connected tools or authorized user-provided excerpts.
+3. **[`evidence-appraisal`](.agents/skills/evidence-appraisal/SKILL.md)** — Critically evaluates primary research, guidelines, and tertiary database entries (credibility, relevance, last-updated date, consistency with primary/guideline evidence, and limitations—without assuming tertiary sources automatically outrank other tiers).
+4. **[`dis-report`](.agents/skills/dis-report/SKILL.md)** — Produces a structured DIS report clearly separating **Verified Evidence** from **Unavailable / Unverified Information**, listing verified citations (including source name, update/access dates, and access limitations for UpToDate, Lexidrug, and MIMS) and non-prescribing clinical considerations.
 
 ---
 
@@ -82,6 +95,6 @@ Start a conversation with a DIS question, optionally stating whether you want a 
 
 ## Current Status & Limitations
 
-- **Proposed Tools Only:** [`tools/README.md`](tools/README.md) describes planned integrations for **PubMed**, **ClinicalTrials.gov**, **PubChem**, and **Web Search**, which are **not yet implemented or connected** in this repository.
-- **Manual Evidence Supply Required Without Live Tools:** Until external tools or MCP servers are connected in your runtime, the agent will construct reproducible search strategies and ask you to paste relevant labels, abstracts, or full-text excerpts for appraisal and reporting.
-- **Educational & Decision-Support Scope:** PharmEvidence AI does not replace institutional drug information centers, subscription tertiary compendia (e.g., Lexicomp, Micromedex), or licensed clinical judgment.
+- **Proposed Tools Only (`Planned / Not Connected`):** [`tools/README.md`](tools/README.md) defines specifications for four existing planned tools (`pubmed-search`, `clinicaltrials-search`, `pubchem-search`, `web-search`) and three newly planned tertiary tools (`uptodate-search`, `lexidrug-search`, `mims-search`). None of these seven tools are implemented or connected in this repository yet.
+- **Authorized Access & Manual Evidence Supply:** Without live licensed integrations, the agent cannot directly query **UpToDate**, **Lexidrug**, or **MIMS** and must never bypass paywalls or copyright controls. Users with authorized access can paste excerpts/monographs (with source name and update/access date) for appraisal and reporting alongside public labels/abstracts.
+- **Educational & Decision-Support Scope:** PharmEvidence AI does not replace institutional drug information centers, licensed tertiary clinical compendia, or licensed clinical judgment.

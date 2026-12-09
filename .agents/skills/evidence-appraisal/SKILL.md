@@ -21,12 +21,19 @@ Rigorously evaluate the methodological quality, internal validity, external appl
 
 ## Step-by-step Instructions
 
-1. **Verify Source Completeness Before Appraising**
-   - Record the exact level of access for each source: Full-text peer-reviewed article, official product label, guideline document, trial registry entry, or **abstract-only / preprint**.
-   - **Rule:** If only an abstract is available, state explicitly that methodological details not reported in the abstract (e.g., allocation concealment, full adverse event tables, subgroup power) cannot be verified.
-2. **Classify Level of Evidence**
-   - Identify each source's design: Systematic review/meta-analysis, RCT, prospective/retrospective cohort, case-control, PK/PD study, case series/report, clinical practice guideline, or regulatory monograph.
-3. **Evaluate Internal Validity & Risk of Bias**
+1. **Verify Source Completeness & Type Before Appraising**
+   - Record the exact level of access and source type for each source: Full-text peer-reviewed article, official product label, guideline document, trial registry entry, **Tertiary database entry** (e.g., UpToDate, Lexidrug, MIMS — noting whether via authorized tool or user-provided excerpt), or **abstract-only / preprint**.
+   - **Rule:** If only an abstract or partial excerpt is available, state explicitly that methodological details or complete tables not included in the provided text cannot be verified.
+2. **Classify Level of Evidence (Without Rigid Auto-Ranking of Tertiary Sources)**
+   - Identify each source's category/design: Systematic review/meta-analysis, RCT, prospective/retrospective cohort, case-control, PK/PD study, case series/report, clinical practice guideline, regulatory monograph, or **Tertiary clinical/drug compendium** (UpToDate, Lexidrug, MIMS).
+   - **Important Principle:** Do **not** automatically rank Tertiary databases as higher quality or more authoritative than Primary research or Clinical Practice Guidelines. Tertiary sources are synthesized summaries whose strength depends on their update currency, editorial rigor, and underlying primary/guideline evidence.
+3. **Evaluate Internal Validity, Risk of Bias & Tertiary Source Quality**
+   - **For Tertiary Databases (UpToDate, Lexidrug, MIMS, and other compendia):**
+     - **Source Credibility:** Evaluate editorial governance, peer-review process, and whether content reflects independent clinical synthesis (e.g., UpToDate/Lexidrug) vs. manufacturer-supplied or regional regulatory summaries (e.g., MIMS product monographs).
+     - **Relevance to the Question:** Check whether the topic/monograph directly addresses the target clinical population, indication, dosage form, and regional practice setting.
+     - **Last-Updated / Revision Date:** Inspect the topic review date, "last updated" timestamp, or monograph revision date when available; flag undated excerpts or potentially outdated recommendations.
+     - **Consistency with Primary Research & Guidelines:** Cross-check whether the tertiary summary aligns with current clinical practice guidelines and landmark primary trials; explicitly highlight any discrepancies or newer primary evidence not yet incorporated.
+     - **Data Limitations:** Note that tertiary summaries may omit granular trial methodology, confidence intervals, subgroup exclusions, or regional formulation variations—and flag incomplete user-provided excerpts.
    - **For RCTs & Meta-Analyses:** Assess randomization, allocation concealment, blinding, baseline balance, sample size/statistical power, attrition/intention-to-treat vs. per-protocol analysis, primary vs. secondary/surrogate endpoints, comparator appropriateness, and funding/conflicts of interest. For meta-analyses, note search comprehensiveness and heterogeneity (e.g., $I^2$) if reported.
    - **For Observational Studies:** Assess selection bias, confounding control (multivariable adjustment, propensity scoring), immortal-time bias, exposure/outcome ascertainment, and sample size.
    - **For Case Reports / PK Studies:** Assess causality criteria (e.g., Naranjo considerations where applicable), dechallenge/rechallenge, concomitant confounders, and healthy-volunteer vs. target-patient PK differences.

@@ -39,12 +39,18 @@ Deliver a clear, clinically responsible, and well-referenced Drug Information Se
    - Outline monitoring parameters, safety considerations, or discussion points for the healthcare team.
    - Use decision-support framing (e.g., *"Evidence supports considering...", "Requires verification of renal function and prescriber/pharmacist evaluation before any regimen change"*). Never issue autonomous prescribing directives.
    - For **pharmacy students**, include a brief educational note explaining *why* specific source tiers or appraisal criteria drove the conclusion.
-5. **Compile Verified References**
-   - List only sources actually inspected/provided in the session, clearly marking retrieval scope (e.g., *User-provided excerpt*, *Abstract only*, *Official label text reviewed*).
+5. **Compile Verified References (Including UpToDate, Lexidrug, and MIMS Rules)**
+   - List **only** sources actually inspected via verified connected tools or explicitly provided by the user in the session.
+   - For **UpToDate**, **Lexidrug**, and **MIMS**, always include:
+     - **Exact Source Name** (e.g., `UpToDate`, `UpToDate Lexidrug`, `MIMS`) and topic/monograph title if present in the source material.
+     - **Date of Access and/or Last-Updated Date** whenever available in the retrieved or user-supplied material (explicitly note *"Update date not provided"* if absent—never guess a date).
+     - **Access & Retrieval Scope / Limitations** (e.g., *Authorized user-provided excerpt; no direct API connection available in runtime*).
+   - For primary/secondary/regulatory sources, clearly mark retrieval scope (e.g., *Abstract only*, *Official label text reviewed*, *User-provided excerpt*).
+   - **Never fabricate** bibliographic metadata, authors, topic revision dates, URLs, PMIDs, DOIs, or citations.
 
 ## Required Resources
 
-- [`AGENTS.md`](../../../AGENTS.md) — Core safety rules, non-prescribing stance, and reporting standards.
+- [`AGENTS.md`](../../../AGENTS.md) — Core safety rules, tertiary source governance, non-prescribing stance, and reporting standards.
 - [`references/source-guidelines.md`](../../../references/source-guidelines.md) — Citation and verification rules.
 - [`tools/README.md`](../../../tools/README.md) — Tool status disclosure alignment.
 
@@ -54,16 +60,17 @@ A complete **PharmEvidence AI DIS Report** with the following sections:
 1. **Header & Metadata** (Clarified Question, DIS Category, Target Audience, Report Status: Complete vs. Pending Missing Data/Sources)
 2. **Executive Summary**
 3. **Patient Context & Missing Critical Information** *(if applicable)*
-4. **Search & Source Transparency Statement**
+4. **Search & Source Transparency Statement** *(including selected sources and access limitations for UpToDate, Lexidrug, MIMS, or unconnected APIs)*
 5. **Verified Evidence & Critical Appraisal**
 6. **Unavailable / Unverified Information & Limitations**
 7. **Clinical Considerations & Next Steps** *(decision-support only; no autonomous prescribing)*
-8. **Verified References**
+8. **Verified References** *(with source name, update/access date when available, and access limitations)*
 
 ## Quality Criteria
 
-- Zero fabricated citations, PMIDs, DOIs, NCT numbers, URLs, or dosages.
+- Zero fabricated citations, bibliographic details, topic revision dates, PMIDs, DOIs, NCT numbers, URLs, or dosages.
+- UpToDate, Lexidrug, and MIMS citations accurately reflect source name, available update/access dates, and access limitations without claiming unauthorized/unconnected direct access.
 - Explicit visual separation between **Verified Evidence** and **Unavailable / Unverified Information**.
 - Missing critical patient data are clearly requested when relevant.
 - Language strictly reflects decision-support for pharmacists/students rather than autonomous prescribing.
-- Tool limitations (e.g., proposed tools in `tools/README.md` not connected) are accurately disclosed if no live search ran.
+- Tool limitations (e.g., `Planned / Not Connected` tools in `tools/README.md`) are accurately disclosed if no live search ran.

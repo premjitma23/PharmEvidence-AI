@@ -17,8 +17,10 @@ Tertiary sources synthesize, condense, and organize primary literature and clini
   - **EMA Summary of Product Characteristics (SmPC) (EU) / Local National Formularies:** Regional regulatory labeling and safety updates.
 - **Clinical Practice Guidelines**
   - Peer-reviewed guidelines from recognized professional bodies (e.g., IDSA, ACC/AHA, ADA, KDIGO, ESC, GOLD, NCCN).
-- **Authoritative Drug Compendia & Reference Texts** *(Note: many require institutional subscriptions)*
-  - **Clinical Pharmacology & Drug Monographs:** Lexicomp (UpToDate Lexidrug), Micromedex, AHFS Drug Information, British National Formulary (BNF), Martindale.
+- **Authoritative Drug Compendia & Clinical Decision Support Texts** *(Note: many require institutional or individual subscriptions and authorized access)*
+  - **Clinical Point-of-Care Synthesis:** **UpToDate** (peer-reviewed clinical topic summaries, treatment algorithms, and graded recommendations).
+  - **Clinical Pharmacology & Drug Monographs:** **Lexidrug** (UpToDate Lexidrug, formerly Lexicomp), Micromedex, AHFS Drug Information, British National Formulary (BNF), Martindale.
+  - **Regional / Product-Specific Compendia:** **MIMS** (Monthly Index of Medical Specialities — regional/APAC and Thailand product monographs, local registered strengths/formulations, and prescribing summaries).
   - **Specialty References:** LactMed (drugs and lactation; freely accessible via NCBI), Briggs *Drugs in Pregnancy and Lactation*, Trissel's / King Guide (IV compatibility and stability), Stockley's Drug Interactions, Dipiro's *Pharmacotherapy: A Pathophysiologic Approach*.
 
 ### 1.2 Secondary Sources (Indexing, Abstracting & Trial Registries)
@@ -51,14 +53,14 @@ Before relying on any source in a DIS response, evaluate:
 1. **Authority & Provenance:** Is it published by a recognized regulatory agency, peer-reviewed journal, or established clinical society? Are author affiliations and funding/conflicts of interest disclosed?
 2. **Currency (Publication & Update Date):** When was the guideline, monograph, or study published or last revised? Has newer evidence or a regulatory safety alert superseded it?
 3. **Peer Review & Publication Status:** Is it a peer-reviewed publication, an official label, an abstract-only conference proceeding, or an unrefereed preprint? (Always flag preprints and abstracts-only as preliminary/unverified full data.)
-4. **Methodological Quality:** For primary studies, assess randomization, blinding, allocation concealment, sample size/power, appropriateness of comparator and endpoints (clinical vs. surrogate), intention-to-treat vs. per-protocol analysis, and statistical validity.
+4. **Methodological Quality & Cross-Tier Consistency:** For primary studies, assess randomization, blinding, allocation concealment, sample size/power, appropriateness of comparator and endpoints (clinical vs. surrogate), intention-to-treat vs. per-protocol analysis, and statistical validity. For tertiary databases (e.g., **UpToDate**, **Lexidrug**, **MIMS**), evaluate editorial/peer-review rigor, underlying cited evidence, and **consistency with current primary research and clinical practice guidelines**—never assume a tertiary source automatically supersedes primary trials or official guidelines.
 5. **External Validity & Local Applicability:** Does the studied population (age, comorbidities, organ function, formulation, regional resistance patterns, approved local dosing) match the patient or clinical question?
 
 ---
 
 ## 3. Verification & Citation Rules for PharmEvidence AI
 
-- **Strict Grounding:** Never cite a source, guideline, label, PMID, DOI, or NCT number from memory alone unless it is directly verified in a retrieved tool output or user-provided document in the current session.
-- **Full-Text vs. Abstract Transparency:** Clearly indicate whether conclusions are drawn from a full-text review, an abstract only, a trial registry entry, or a secondary summary.
-- **Explicit Gap Reporting:** When no reliable evidence exists (e.g., lack of pediatric dosing trials or pregnancy data), state *"No verified evidence identified in accessible sources"* rather than extrapolating.
+- **Strict Grounding & Authorized Access:** Never cite a source, guideline, label, UpToDate/Lexidrug/MIMS entry, PMID, DOI, or NCT number from memory alone unless it is directly verified in an authorized tool output or user-provided document in the current session. Never bypass subscription paywalls or licensing restrictions.
+- **Currency & Access Transparency:** Clearly record the **last-updated / revision date** (or access date) when provided for UpToDate, Lexidrug, MIMS, or guidelines, and distinguish full-text review, abstract-only inspection, or user-provided excerpt.
+- **Explicit Gap Reporting:** When no reliable evidence exists or a subscription source is inaccessible (e.g., lack of direct API/institutional access to UpToDate, Lexidrug, or MIMS), explicitly report the access limitation or state *"No verified evidence identified in accessible sources"* rather than extrapolating.
 - **Dose Verification Rule:** Drug dosages, titration schedules, and renal/hepatic adjustments must be verified directly against an accessible authoritative label, guideline, or user-provided compendium—never guessed or approximated.
